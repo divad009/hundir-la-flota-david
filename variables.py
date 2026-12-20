@@ -1,0 +1,6 @@
+TAMANO_TABLERO = 10
+BARCO = "B"
+AGUA = "~"
+TOCADO = "X"
+AGUA_DISPARADA = "O"
+BARCOS_ESLORA = {1: 4, 2: 3, 3: 2, 4: 1}

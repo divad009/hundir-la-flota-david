@@ -1,16 +1,61 @@
+from variables import BARCO, BARCOS_ESLORA, TAMANO_TABLERO, AGUA, AGUA_DISPARADA, TOCADO 
+import numpy as np
+import random
+
+
 # Creamos la clase tablero
 class Tablero:
-    def __init__(self, filas, columnas):
-        self.filas = filas
-        self.columnas = columnas
-        self.matriz = []
-        for casilla in range(filas):
-            self.matriz.append(["~"] * columnas)
+    def __init__(self, id_jugador):
+        """Crea un tablero vacio con sus barcos y disparos"""
+        self.id_jugador = id_jugador
+        self.filas = TAMANO_TABLERO
+        self.columnas = TAMANO_TABLERO
+        self.barcos = BARCOS_ESLORA
+        self.tablero = np.full((self.filas, self.columnas), AGUA)
+        self.disparos = np.full((self.filas, self.columnas), AGUA)
 
+#Colocamos barcos
+    def colocar_barcos(self):
+        """Coloca los barcos al azar sin salirse ni pisarse"""
+        for eslora, cantidad in self.barcos.items():
+            for _ in range(cantidad):
+                colocado = False
+                while not colocado:
+                    orientacion = random.choice(["H", "V"])
+                    columna = random.randint(0, self.columnas - 1)
+                    fila = random.randint(0, self.filas - 1)
+                    casillas = []
+                    for i in range(eslora):
+                        if orientacion == "H":
+                            casillas.append((fila, columna + i))
+                        else:
+                            casillas.append((fila + i, columna))
+                    valido = True
+                    for f, c in casillas:
+                        if f < 0 or f >= self.filas or c < 0 or c >= self.columnas:
+                            valido = False
+                        elif self.tablero[f, c] != AGUA:
+                            valido = False
+                    if valido:
+                        for f, c in casillas:
+                            self.tablero[f, c] = BARCO
+                        colocado = True
+
+#recibir disparo 
+    def recibir_disparo(self,fila,columna):
+        """Recibe un disparo y devuelve agua, tocado o repetido"""
+        casilla = self.matriz[fila][columna]
+
+        if casilla == "B":
+            self.matriz[fila][columna]= "X"
+            return "tocado"
+        else:
+            self.matriz[fila][columna] = "O"
+            return "agua" 
+    
     def mostrar(self):
+        """Muestra el tablero, ocultando barcos si se pide"""
         for fila in self.matriz:
             print(" ".join(fila))
 
 
-mi_tablero = Tablero(10, 10)
-mi_tablero.mostrar()
