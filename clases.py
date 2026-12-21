@@ -44,18 +44,23 @@ class Tablero:
 #recibir disparo 
     def recibir_disparo(self,fila,columna):
         """Recibe un disparo y devuelve agua, tocado o repetido"""
-        casilla = self.matriz[fila][columna]
+        casilla = self.tablero[fila, columna]
+        if casilla == TOCADO or casilla == AGUA_DISPARADA:
+            return "repetido"
 
-        if casilla == "B":
-            self.matriz[fila][columna]= "X"
+        if casilla == BARCO:
+            self.tablero[fila, columna] =TOCADO
+            self.disparos[fila, columna] =TOCADO
             return "tocado"
         else:
-            self.matriz[fila][columna] = "O"
+            self.tablero[fila, columna] = AGUA_DISPARADA
+            self.disparos[fila, columna] = AGUA_DISPARADA
             return "agua" 
     
-    def mostrar(self):
+    def mostrar(self, ocultar = False):
         """Muestra el tablero, ocultando barcos si se pide"""
-        for fila in self.matriz:
-            print(" ".join(fila))
+        for fila in self.tablero:
+            visible = [AGUA if ocultar and casilla == BARCO else casilla for casilla in fila]
+            print(" ".join(visible))
 
 
