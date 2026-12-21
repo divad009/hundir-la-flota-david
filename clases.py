@@ -59,8 +59,15 @@ class Tablero:
     
     def mostrar(self, ocultar = False):
         """Muestra el tablero, ocultando barcos si se pide"""
-        for fila in self.tablero:
-            visible = [AGUA if ocultar and casilla == BARCO else casilla for casilla in fila]
-            print(" ".join(visible))
+        if ocultar:
+            vista = self.disparos 
+        else:
+            vista = self.tablero    
+        for fila in vista:
+            print(" ".join(fila))
+            
+
+
+
 
 
