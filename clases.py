@@ -21,12 +21,12 @@ class Tablero:
             for _ in range(cantidad):
                 colocado = False
                 while not colocado:
-                    orientacion = random.choice(["H", "V"])
+                    orientacion = random.choice(["E-O", "N-S"])
                     columna = random.randint(0, self.columnas - 1)
                     fila = random.randint(0, self.filas - 1)
                     casillas = []
                     for i in range(eslora):
-                        if orientacion == "H":
+                        if orientacion == "E-O":
                             casillas.append((fila, columna + i))
                         else:
                             casillas.append((fila + i, columna))
@@ -70,4 +70,13 @@ class Tablero:
 
 
 
+#  mi_prueba= Tablero(3)
+#  mi_prueba.tablero[0][0] = "B"
+#  def quedan_barcos(tablero):
+#     for fila in tablero.tablero:
+#         for casilla in fila:
+#             if casilla == "B":
+#                 return True
+#     return False      
 
+# print(quedan_barcos(mi_prueba))
